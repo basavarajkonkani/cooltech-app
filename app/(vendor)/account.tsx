@@ -90,6 +90,10 @@ export default function VendorAccount() {
                 key={row.label}
                 onPress={() => router.push(row.route)}
                 className={`flex-row items-center px-4 py-3.5 ${i < rows.length - 1 ? "border-b border-slate-100" : ""}`}
+                style={({ pressed }) => [
+                  Platform.OS === "web" && { cursor: 'pointer' },
+                  pressed && { opacity: 0.7 }
+                ]}
               >
                 <View className="h-9 w-9 items-center justify-center rounded-full bg-slate-100">
                   <Ionicons name={row.icon} size={18} color="#0F172A" />
@@ -105,7 +109,11 @@ export default function VendorAccount() {
           <Pressable
             onPress={confirmLogout}
             className="flex-row items-center justify-center rounded-2xl bg-white py-4 shadow-sm"
-            style={{ elevation: 1 }}
+            style={({ pressed }) => [
+              { elevation: 1 },
+              Platform.OS === "web" && { cursor: 'pointer' },
+              pressed && { opacity: 0.7 }
+            ]}
           >
             <Ionicons name="log-out-outline" size={20} color="#DC2626" />
             <Text className="ml-2 text-base font-semibold text-red-600">Log out</Text>
